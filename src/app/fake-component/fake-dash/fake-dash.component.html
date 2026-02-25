@@ -1,0 +1,35 @@
+<div class="container-fluid mt-5">
+    <div class="row">
+
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4" *ngFor="let fake of fakeArr">
+
+            <div class="card h-100 shadow-sm product-card">
+
+                <div class="text-center p-3">
+                    <img [src]="fake.image" class="img-fluid product-img" alt="product image" />
+                </div>
+
+                <div class="card-body d-flex flex-column">
+
+                    <h6 class="fw-bold text-dark mb-2">
+                        {{ fake.title.slice(0, 40) }}...
+                    </h6>
+
+                    <div class="mb-2 text-warning">
+                        ⭐ {{ fake.rating.rate }} ({{ fake.rating.count }})
+                    </div>
+
+                    <h5 class="text-success fw-bold mb-3">
+                        ₹ {{ fake.price }}
+                    </h5>
+                    <button class="btn btn-primary w-100" [routerLink]="['/fake', fake.id]">
+                        View Details
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>

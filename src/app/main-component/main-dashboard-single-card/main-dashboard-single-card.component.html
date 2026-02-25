@@ -1,0 +1,104 @@
+<div class="container mt-5" *ngIf="prodObj">
+
+    <div class="row shadow-lg rounded bg-white p-4">
+
+        <div class="col-md-5 text-center">
+
+            <img [src]="prodObj.thumbnail" class="img-fluid rounded mb-3" style="max-height:350px" />
+
+            <div>
+                <img *ngFor="let img of prodObj.images" [src]="img" width="70" class="border rounded m-1"
+                    style="cursor:pointer" />
+            </div>
+
+        </div>
+
+        <div class="col-md-7">
+
+            <h2 class="fw-bold">{{ prodObj.title }}</h2>
+
+            <p class="text-muted">
+                Brand: <strong>{{ prodObj.brand }}</strong> |
+                Category: {{ prodObj.category }}
+            </p>
+
+            <p class="text-warning fs-5">
+                ⭐ {{ prodObj.rating }}
+            </p>
+
+            <h3 class="text-success fw-bold">
+                ₹ {{ prodObj.price }}
+            </h3>
+
+            <p class="text-danger">
+                {{ prodObj.discountPercentage }}% OFF
+            </p>
+
+            <hr>
+
+            <p class="text-secondary">
+                {{ prodObj.description }}
+            </p>
+
+            <hr>
+
+            <div class="row mb-3">
+
+                <div class="col-6">
+                    <strong>Stock:</strong> {{ prodObj.stock }}
+                </div>
+
+                <div class="col-6">
+                    <strong>Availability:</strong>
+                    <span class="text-success">
+                        {{ prodObj.availabilityStatus }}
+                    </span>
+                </div>
+
+                <div class="col-6">
+                    <strong>Warranty:</strong>
+                    {{ prodObj.warrantyInformation }}
+                </div>
+
+                <div class="col-6">
+                    <strong>Shipping:</strong>
+                    {{ prodObj.shippingInformation }}
+                </div>
+
+                <div class="col-6">
+                    <strong>Return Policy:</strong>
+                    {{ prodObj.returnPolicy }}
+                </div>
+
+                <div class="col-6">
+                    <strong>Min Order:</strong>
+                    {{ prodObj.minimumOrderQuantity }}
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="mb-3">
+                <span *ngFor="let tag of prodObj.tags" class="badge bg-secondary me-1">
+                    {{ tag }}
+                </span>
+            </div>
+
+            <div class="mt-4 d-flex justify-content-end">
+
+                <button class="btn btn-primary me-2 mr-4" (click)="addToCart(prodObj)">
+                    🛒 Add to Cart
+                </button>
+
+                <button mat-raised-button color="primary" [routerLink]="['/payment', prodObj.id]">
+                    ⚡ Buy Now
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

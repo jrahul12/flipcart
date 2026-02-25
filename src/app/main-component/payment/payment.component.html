@@ -1,0 +1,93 @@
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-10">
+
+            <div class="row shadow-lg rounded bg-white p-4">
+
+                <div class="col-md-7">
+                    <div class="">
+                        <h3 class="fw-bold mb-4">💳 Payment Details</h3>
+                    </div>
+                    <form>
+
+                        <div class="mb-3">
+                            <label class="form-label">Card Holder Name</label>
+                            <input type="text" class="form-control" placeholder="Rahul Sharma">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Card Number</label>
+                            <input type="text" class="form-control" placeholder="1234 5678 9012 3456">
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Expiry Date</label>
+                                <input type="text" class="form-control" placeholder="MM / YY">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">CVV</label>
+                                <input type="password" class="form-control" placeholder="123">
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Billing Address</label>
+                            <textarea class="form-control" rows="2"></textarea>
+                        </div>
+
+                        <button class="btn btn-success w-100 fw-bold">
+                            Pay Now
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="col-md-5 border-start ">
+                    <div class="d-flex justify-content-between">
+                        <h4 class="fw-bold mb-4">🧾 {{paymentObj.availabilityStatus}}</h4>
+                        <i class="fa-solid fa-xmark fa-2x text-danger" style="cursor: pointer;" routerLink="/"></i>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Product Price</span>
+                        <span>₹{{paymentObj.price}}</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Discount</span>
+                        <span class="text-success">{{paymentObj.discountPercentage}}</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Shipping</span>
+                        <span>₹50</span>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between fw-bold fs-5">
+                        <span>Total</span>
+                        <span>₹{{paymentObj.price}}+50</span>
+                    </div>
+
+                    <hr>
+
+                    <p class="text-muted small">
+                        🔒 Your payment is secured with SSL encryption
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

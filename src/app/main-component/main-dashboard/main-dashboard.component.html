@@ -1,0 +1,46 @@
+<div class="container-fluid mt-5">
+
+    <div class="row g-4">
+
+        <div *ngFor="let prod of dummyArr" class="col-lg-3 mb-5 col-md-4 col-sm-6">
+
+            <div class="card product-card h-100" [routerLink]="['/main',prod.id]">
+
+                <div class="product-img">
+                    <img [src]="prod.images[0]" alt="Product">
+                </div>
+
+                <div class="card-body">
+
+                    <h6 class="product-title">
+                        {{ prod.title }}
+                    </h6>
+
+                    <p class="category text-muted mb-2">
+                        {{ prod.category | titlecase }}
+                    </p>
+
+                    <div class="price mb-2">
+                        ₹ {{ prod.price }}
+                        <span class="discount text-success">
+                            ({{ prod.discountPercentage }}% OFF)
+                        </span>
+                    </div>
+
+                    <div class="rating mb-2">
+                        ⭐ {{ prod.rating }}
+                    </div>
+
+                    <div class="stock text-secondary small">
+                        Stock: {{ prod.stock }}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

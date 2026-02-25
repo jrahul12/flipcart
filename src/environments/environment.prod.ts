@@ -1,3 +1,5 @@
 export const environment = {
-  production: true
+  production: true,
+  DUMMY_URL: `https://dummyjson.com`,
+  FAKE_URL:`https://fakestoreapi.com`
 };

@@ -3,7 +3,9 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  DUMMY_URL: `https://dummyjson.com`,
+  FAKE_URL: `https://fakestoreapi.com`
 };
 
 /*

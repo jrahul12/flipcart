@@ -1,0 +1,65 @@
+<div class="container mt-5">
+
+    <h2 class="fw-bold mb-4">🛒 Your Cart</h2>
+
+    <div class="row">
+
+        <div class="col-lg-8">
+
+            <div style="cursor: pointer;"  class="card p-3 mb-3" *ngFor="let item of cartItems">
+
+                <div class="row align-items-center">
+
+                    <div class="col-md-3" [routerLink]="['/main',item.id]">
+                        <img [src]="item.thumbnail" class="img-fluid" style="max-height:120px">
+                    </div>
+
+                    <div class="col-md-4">
+                        <h5>{{ item.title }}</h5>
+                        <p>₹ {{ item.price }}</p>
+                        <p>Brand: {{ item.brand }}</p>
+                    </div>
+
+                    <div class="col-md-3 text-center">
+
+                        <button class="btn btn-outline-secondary btn-sm" (click)="decrease(item)">−</button>
+
+                        <span class="mx-2">{{ item.qty }}</span>
+
+                        <button class="btn btn-outline-secondary btn-sm" (click)="increase(item)">+</button>
+
+                    </div>
+
+                    <div class="col-md-2 text-end">
+
+                        <button class="btn btn-danger btn-sm" (click)="remove(item.id)">
+                            Remove
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="card shadow p-3">
+
+                <h4>🧾 Order Summary</h4>
+
+                <p>Total Items: {{ cartItems.length }}</p>
+
+                <hr>
+
+                <h5>Total: ₹ {{ getTotal() }}</h5>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

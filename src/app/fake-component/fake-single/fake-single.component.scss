@@ -1,0 +1,23 @@
+.product-card {
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.product-img {
+    max-height: 220px;
+    object-fit: contain;
+}
+
+.price {
+    letter-spacing: 0.5px;
+}
+
+.rating {
+    font-size: 0.95rem;
+}
